@@ -79,9 +79,7 @@ export class MetricsService {
     this.httpRequestDuration
       .labels(method, route, statusCode.toString())
       .observe(duration);
-    this.httpRequestTotal
-      .labels(method, route, statusCode.toString())
-      .inc();
+    this.httpRequestTotal.labels(method, route, statusCode.toString()).inc();
     this.httpRequestSize.labels(method, route).observe(requestSize);
     this.httpResponseSize
       .labels(method, route, statusCode.toString())
