@@ -31,7 +31,7 @@ jobs:
         run: npm run lint
 
       - name: Format check
-        run: npm run format -- --check
+        run: npx prettier --check "src/**/*.ts"
 
   test:
     name: Run Tests
